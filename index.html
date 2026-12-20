@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gasnier-Tech – Logiciels et applications sur mesure</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#000000">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;700;800&family=Saira+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--panel:#0b0b0b;--red:#e01f26;--green:#22c24a;--text:#f2f2f2;--muted:#a8a8a8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1.05rem/1.65 'Saira',system-ui,sans-serif}
+h1,h2,h3{font-family:'Saira Condensed','Saira',sans-serif;font-weight:800;line-height:1.05;margin:0;letter-spacing:.01em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.25rem}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:rgba(0,0,0,.92);border-bottom:2px solid;border-image:linear-gradient(90deg,var(--red),var(--green)) 1;z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:.5rem;padding-bottom:.5rem}
+header img{height:46px;width:auto;display:block}
+nav{display:flex;gap:1.25rem;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--muted);font-weight:500}
+nav a:hover{color:var(--green)}
+.hero{padding:4.5rem 0 4rem;text-align:left}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:center}
+.hero h1{font-size:clamp(2.6rem,7vw,4.8rem)}
+.hero h1 .r{color:var(--red)}.hero h1 .g{color:var(--green)}
+.hero p{color:var(--muted);max-width:34rem;margin:1.2rem 0 1.8rem}
+.hero img{width:100%;height:auto;filter:drop-shadow(0 0 28px rgba(34,194,74,.25))}
+.btn{display:inline-block;padding:.8rem 1.5rem;font-weight:700;text-decoration:none;border:2px solid var(--green);color:#000;background:var(--green);border-radius:4px;margin-right:.6rem;transition:background .2s,color .2s}
+.btn:hover{background:#000;color:var(--green)}
+.btn.alt{background:transparent;color:var(--red);border-color:var(--red)}
+.btn.alt:hover{background:var(--red);color:#000}
+section{padding:3.5rem 0}
+section h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:.6rem}
+.lead{color:var(--muted);max-width:40rem;margin:0 0 2.2rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.25rem}
+.card{background:var(--panel);border:1px solid #2a2a2a;border-top:4px solid var(--red);border-radius:4px;padding:1.3rem}
+.card:nth-child(even){border-top-color:var(--green)}
+.card h3{font-size:1.7rem;margin-bottom:.5rem}
+.card p{margin:0 0 1rem;color:var(--muted)}
+.ph{display:flex;align-items:center;justify-content:center;min-height:120px;border:1px dashed #3a3a3a;border-radius:4px;color:#666;font-size:.9rem;text-align:center;padding:.5rem}
+.custom{border-block:2px solid;border-image:linear-gradient(90deg,var(--red),var(--green)) 1;background:var(--panel)}
+.custom ul{padding-left:1.2rem;color:var(--muted);margin:1rem 0 0}
+.custom li::marker{color:var(--green)}
+.custom .wrap{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
+.proof{display:flex;flex-wrap:wrap;gap:2rem;margin-top:1.5rem}
+.proof b{font:800 1.6rem 'Saira Condensed',sans-serif;color:var(--green);display:block}
+footer{padding:2.5rem 0;color:var(--muted);border-top:1px solid #222;font-size:.92rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+@media(max-width:760px){.hero .wrap,.custom .wrap{grid-template-columns:1fr}.hero img{order:-1;max-width:360px}nav{gap:.8rem;font-size:.95rem}header img{height:36px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.view[hidden]{display:none}
+html{scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+a.card{display:block;text-decoration:none;color:inherit;transition:border-color .2s}
+a.card:hover{border-color:var(--green)}
+.thumb{width:100%;height:auto;display:block;border-radius:4px;border:1px solid #2a2a2a}
+.more{display:inline-block;margin-top:.8rem;color:var(--green);font-weight:700}
+.back{color:var(--muted);text-decoration:none;display:inline-block;margin-bottom:1rem}
+.back:hover{color:var(--green)}
+.ptitle{font-size:clamp(2.6rem,8vw,4.8rem);margin-bottom:.8rem}
+.ptitle .r{color:var(--red)}.ptitle .g{color:var(--green)}
+.shot{width:100%;height:auto;display:block;border-radius:6px;border:2px solid var(--green);box-shadow:0 0 30px rgba(34,194,74,.2)}
+.step{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;margin-top:3.5rem}
+.step.flip .txt{order:2}
+.step h3,.sub{font-size:2rem;margin-bottom:.6rem}
+.step p{color:var(--muted);margin:0 0 .8rem}
+.step .shot{border-width:1px}
+.sub{margin-top:3.5rem}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem}
+.pair figure{margin:0}
+.pair figcaption{color:var(--muted);font-size:.95rem;margin-top:.5rem}
+@media(max-width:760px){.step{grid-template-columns:1fr}.step.flip .txt{order:0}}
+.kicker{color:var(--green);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.85rem;margin:0 0 .4rem!important}
+.titlerow{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1.5rem;margin-bottom:.8rem}
+.titlerow .ptitle{margin:0}
+.btn.vid{margin:0}
+nav a.on{color:var(--green);border-bottom:2px solid var(--green)}
+.view{min-height:55vh}
+.titlerow .ico{height:84px;width:84px;border-radius:14px;display:block}
+.pill{display:inline-block;background:var(--green);color:#000;font-weight:700;padding:.4rem 1rem;border-radius:999px;margin:0 0 1rem}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a href="#accueil" aria-label="Gasnier-Tech, accueil"><img src="images/logo.png" alt="Logo Gasnier-Tech"></a>
+    <nav aria-label="Navigation principale">
+      <a href="#accueil">Accueil</a>
+      <a href="#logiciels">Logiciels</a>
+      <a href="#sur-mesure">Sur mesure</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="view" id="v-accueil">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1><span class="r">Des logiciels</span> conçus pour <span class="g">servir vraiment.</span></h1>
+        <p>Gasnier-Tech crée des logiciels testés en conditions réelles : simples pour les seniors, efficaces pour organiser vos concours, pratiques pour mixer vos MP3. Et si vous avez une idée précise, nous la construisons sur mesure.</p>
+        <a class="btn" href="#logiciels">Voir les logiciels</a>
+        <a class="btn alt" href="#contact">Parler de mon projet</a>
+      </div>
+      <img src="images/logo.png" alt="">
+    </div>
+  </div>
+
+  
+
+  
+
+  
+</div>
+
+<div class="view" id="v-sur-mesure" hidden>
+  <section class="custom">
+    <div class="wrap">
+      <div>
+        <h2>Votre application, sur mesure</h2>
+        <p class="lead" style="margin-bottom:0">Vous avez un besoin que rien ne couvre ? Gasnier-Tech construit votre application de A à Z.</p>
+        <ul>
+          <li>On écoute votre besoin et on le précise ensemble.</li>
+          <li>On développe une application adaptée à votre activité.</li>
+          <li>On la teste en réel avec vous avant la livraison.</li>
+        </ul>
+      </div>
+      <div class="ph" style="min-height:220px">Visuel à venir</div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="v-contact" hidden>
+  <section>
+    <div class="wrap">
+      <h2>Parlons de votre projet</h2>
+      <p class="lead">Une question sur un logiciel ou une idée d’application ? Écrivez-nous.</p>
+      <a class="btn" href="mailto:gasnier-tech@proton.me">Nous écrire</a>
+      <a class="btn alt" href="tel:+33662254089">Appeler le 06 62 25 40 89</a>
+      <p style="margin:1.5rem 0 0;color:var(--muted)">gasnier-tech@proton.me</p>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="v-logiciels" hidden>
+  <section>
+    <div class="wrap">
+      <h2>Nos logiciels</h2>
+      <p class="lead">Tous nos logiciels sont innovants et ont été testés en situation réelle.</p>
+      <div class="grid">
+        <a class="card" href="#arena-tarot">
+          <h3>Arena Tarot</h3>
+          <p>Inscriptions, résultats, classements : gérez tous vos concours, quelle que soit l’activité. Premier exemple : Arena Tarot.</p>
+          <img loading="lazy" class="thumb" src="images/arena-tarot-vignette.jpg" alt="Vignette du logiciel Arena Tarot">
+          <span class="more">Voir la page ›</span>
+        </a>
+        <a class="card" href="#concours-belote">
+          <h3>Concours de belote</h3>
+          <p>Organisez vos concours de belote par équipes : équipes, tours aux tables, scores et classement à imprimer.</p>
+          <img loading="lazy" class="thumb" src="images/concours-belote-vignette.jpg" alt="Vignette du logiciel Concours de belote">
+          <span class="more">Voir la page ›</span>
+        </a>
+        <a class="card" href="#multi-tirage">
+          <h3>Multi Tirage</h3>
+          <p>Tirage aléatoire de 10 à 200 numéros, parfait pour vos bingos et vos lotos.</p>
+          <img loading="lazy" class="thumb" src="images/multi-tirage-vignette.jpg" alt="Vignette du logiciel Multi Tirage">
+          <span class="more">Voir la page ›</span>
+        </a>
+        <a class="card" href="#mixeur-mp3">
+          <h3>Mixeur MP3</h3>
+          <p>Mixez vos fichiers MP3 simplement, insérer votre dossier, cliquez sur Play et rejognez la piste de danse (Très bien sur une tablette ou un PC.</p>
+          <img loading="lazy" class="thumb" src="images/mixeur-mp3-vignette.jpg" alt="Vignette du logiciel Mixeur MP3">
+          <span class="more">Voir la page ›</span>
+        </a>
+        <a class="card" href="#belote-4-joueurs">
+          <p class="kicker">Pour les seniors</p>
+          <h3>Belote 4 joueurs</h3>
+          <p>Historique des tours et annonces vocales pour : le preneur, le donneur, l'atout du tour et le score.</p>
+          <img loading="lazy" class="thumb" src="images/belote-4-joueurs-vignette.jpg" alt="Vignette de la Belote 4 joueurs">
+          <span class="more">Voir la page ›</span>
+        </a>
+        <a class="card" href="#belote-3-joueurs">
+          <p class="kicker">Pour les seniors</p>
+          <h3>Belote 3 joueurs</h3>
+          <p>Compte les points et annonce vocalement le donneur, le preneur, l’atout et le score.</p>
+          <img loading="lazy" class="thumb" src="images/belote-3-joueurs-vignette.jpg" alt="Vignette de la Belote 3 joueurs">
+          <span class="more">Voir la page ›</span>
+        </a>
+        <a class="card" href="#olympiades-seniors">
+          <p class="kicker">Pour les seniors</p>
+          <h3>Olympiades des seniors</h3>
+          <p>Le grand défi des résidents : quizz, rébus, p’tit bac, énigmes… avec points et classement.</p>
+          <img loading="lazy" class="thumb" src="images/olympiades-seniors-vignette.jpg" alt="Vignette du logiciel Olympiades des seniors">
+          <span class="more">Voir la page ›</span>
+        </a>
+        <a class="card" href="#agenda-connecte-partage">
+          <h3>Agenda Connecté Partagé</h3>
+          <p>Un agenda à partager avec qui vous voulez : chacun y ajoute ses rendez-vous. Pas besoin de compte !</p>
+          <img loading="lazy" class="thumb" src="images/agenda-connecte-partage-vignette.jpg" alt="Vignette du logiciel Agenda Connecté Partagé">
+          <span class="more">Voir la page ›</span>
+        </a>
+        <article class="card">
+          <h3>Et bien d’autres</h3>
+          <p>D’autres outils sur des sujets variés, développés selon les besoins rencontrés sur le terrain.</p>
+          <div class="ph">Visuel à venir</div>
+        </article>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="v-mixeur-mp3" hidden>
+  <section>
+    <div class="wrap">
+      <a class="back" href="#logiciels">‹ Tous les logiciels</a>
+      <div class="titlerow"><img class="ico" src="images/mixeur-mp3-vignette.jpg" alt=""><h1 class="ptitle"><span class="r">Mixeur</span> <span class="g">MP3</span></h1></div>
+      <p class="lead">Deux platines, un crossfader et une playlist qui se gère toute seule : enchaînez vos morceaux MP3 comme un vrai DJ, sans prise de tête.</p>
+      <img loading="lazy" class="shot" src="images/mixeur-mp3.jpg" alt="Capture du Mixeur MP3 : deux platines A et B, crossfader, barre de progression et playlist">
+      <h2 style="margin-top:3rem">Ce qu’il fait</h2>
+      <div class="grid" style="margin-top:1.5rem">
+        <article class="card"><h3>Deux platines</h3><p>Deck A et deck B, avec lecture, pause, précédent et suivant. Le morceau suivant est déjà prêt.</p></article>
+
+        <article class="card"><h3>Import simple</h3><p>Glissez-déposez vos MP3, ou choisissez des fichiers ou un dossier entier.</p></article>
+        <article class="card"><h3>Playlist automatique</h3><p>Les titres joués disparaissent de la liste. Vous pouvez mélanger ou vider la playlist en un clic.</p></article>
+        <article class="card"><h3>Suivi en direct</h3><p>Temps écoulé, durée, temps restant avant la fin, titre suivant et nombre de morceaux restants.</p></article>
+        <article class="card"><h3>Plein écran</h3><p>Un affichage plein écran pour piloter vos soirées d’un coup d’œil.</p></article>
+      </div>
+      <p style="margin-top:2.5rem"><a class="btn" href="#contact">Me renseigner sur le Mixeur MP3</a></p>
+    </div>
+  </section>
+</div>
+<div class="view" id="v-arena-tarot" hidden>
+  <section>
+    <div class="wrap">
+      <a class="back" href="#logiciels">‹ Tous les logiciels</a>
+      <div class="titlerow"><img class="ico" src="images/arena-tarot-vignette.jpg" alt=""><h1 class="ptitle"><span class="r">Arena</span> <span class="g">Tarot</span></h1><a class="btn alt vid" href="https://www.youtube.com/watch?v=isTFYxltEW4" target="_blank" rel="noopener noreferrer">Voir la vidéo de présentation ›</a></div>
+      <p class="lead">Le logiciel qui organise vos concours de tarot de bout en bout : inscriptions, répartition aux tables, saisie des scores et classement général. Pensé pour s’afficher sur grand écran dans la salle.</p>
+      <img loading="lazy" class="shot" src="images/arena-tarot-salle.jpg" alt="Arena Tarot affiché sur un grand écran dans une salle de concours de tarot">
+
+            <div class="step">
+        <div class="txt"><h3>1. Inscriptions</h3>
+        <p>Choisissez le nombre de parties, puis ajoutez les joueurs un par un avec leur position (Nord, Sud, Est, Ouest). Vous pouvez aussi coller une liste ou importer un fichier CSV ou TXT.</p>
+        <p>Le bouton « Dispatcher N/S/E/O » répartit les joueurs aux tables. L’organisation reste modifiable, et la sauvegarde se fait en un clic.</p></div>
+        <img loading="lazy" class="shot" src="images/arena-tarot-inscriptions.jpg" alt="Écran Inscriptions : configuration, ajout de joueurs, importation et organisation des tables">
+      </div>
+
+      <div class="step flip">
+        <div class="txt"><h3>2. Tables et scores</h3>
+        <p>Un onglet par partie (P1, P2, P3, P4). Chaque table affiche ses quatre joueurs et leur position : il ne reste qu’à saisir le score de chacun.</p></div>
+        <img loading="lazy" class="shot" src="images/arena-tarot-tables.jpg" alt="Écran Tables / Scores avec les tables de la partie 1">
+      </div>
+
+      <h3 class="sub">Une vérification à chaque table</h3>
+      <p class="lead" style="margin-bottom:1.5rem">Quand les scores d’une table sont justes, « OK » s’affiche en vert. En cas d’erreur de saisie, l’écart apparaît en rouge (ici −20) et vous corrigez tout de suite.</p>
+      <div class="pair">
+        <figure><img loading="lazy" class="thumb" src="images/arena-tarot-verification-ok.jpg" alt="Table avec les scores justes : OK"><figcaption>Scores justes : OK</figcaption></figure>
+        <figure><img loading="lazy" class="thumb" src="images/arena-tarot-verification-erreur.jpg" alt="Table avec une erreur de saisie : écart de -20 en rouge"><figcaption>Erreur de saisie : l’écart s’affiche</figcaption></figure>
+      </div>
+
+      <div class="step">
+        <div class="txt"><h3>3. Classement</h3>
+        <p>Le classement général affiche chaque joueur avec son total de points. Le bouton « Imprimer PDF » en génère une version imprimable.</p>
+        <p>Un bouton « Reset » remet tout à zéro pour le concours suivant.</p></div>
+        <img loading="lazy" class="shot" src="images/arena-tarot-classement.jpg" alt="Écran Classement général avec les joueurs et leurs points">
+      </div>
+
+      <p style="margin-top:3rem"><a class="btn" href="#contact">Me renseigner sur Arena Tarot</a></p>
+    </div>
+  </section>
+</div>
+<div class="view" id="v-belote-3-joueurs" hidden>
+  <section>
+    <div class="wrap">
+      <a class="back" href="#logiciels">‹ Tous les logiciels</a>
+      <p class="kicker">Pour les seniors</p>
+      <div class="titlerow"><img class="ico" src="images/belote-3-joueurs-vignette.jpg" alt=""><h1 class="ptitle"><span class="r">Belote</span> <span class="g">3 joueurs</span></h1></div>
+      <p class="lead">Le compagnon de vos parties de belote à trois : il compte les points à votre place et annonce le donneur, le preneur, l'atout et le score à voix haute. Grands boutons, chiffres lisibles, rien de compliqué.</p>
+      <img loading="lazy" class="shot" src="images/belote-3-joueurs.jpg" alt="Belote 3 joueurs : trois joueurs avec leur score, choix de l’atout et pavé numérique">
+      <h2 style="margin-top:3rem">Ce qu’il fait</h2>
+      <div class="grid" style="margin-top:1.5rem"><article class="card"><h3>Il compte les points</h3><p>Le score de chacun des trois joueurs est suivi tour après tour, sur 12 tours.</p></article><article class="card"><h3>Il annonce à voix haute</h3><p>Le donneur, le preneur, l’atout et le score sont annoncés vocalement : plus besoin de lever les yeux de ses cartes.</p></article><article class="card"><h3>Donneur et preneur</h3><p>Pour chaque tour, on indique en un geste qui donne et qui prend.</p></article><article class="card"><h3>L’atout en un geste</h3><p>Quatre grands boutons : cœur, carreau, trèfle et pique.</p></article><article class="card"><h3>Saisie facile</h3><p>Un pavé numérique avec Valider, Effacer et Annuler, et un bouton Belote pour chaque joueur.</p></article><article class="card"><h3>Nouvelle partie</h3><p>Un bouton pour repartir à zéro quand la partie est terminée.</p></article></div>
+      <p style="margin-top:2.5rem"><a class="btn" href="#contact">Me renseigner sur ce logiciel</a> <a class="btn alt" href="#belote-4-joueurs">Voir aussi la Belote 4 joueurs ›</a></p>
+    </div>
+  </section>
+</div>
+<div class="view" id="v-belote-4-joueurs" hidden>
+  <section>
+    <div class="wrap">
+      <a class="back" href="#logiciels">‹ Tous les logiciels</a>
+      <p class="kicker">Pour les seniors</p>
+      <div class="titlerow"><img class="ico" src="images/belote-4-joueurs-vignette.jpg" alt=""><h1 class="ptitle"><span class="r">Belote</span> <span class="g">4 joueurs</span></h1></div>
+      <p class="lead">Le compagnon de vos parties de belote à quatre, en équipes : il compte les points, garde l’historique des tours et annonce la partie à voix haute.</p>
+      <img loading="lazy" class="shot" src="images/belote-4-joueurs.jpg" alt="Belote 4 joueurs : deux équipes, atout, preneur, donneur et boutons Belote et Capot">
+      <h2 style="margin-top:3rem">Ce qu’il fait</h2>
+      <div class="grid" style="margin-top:1.5rem"><article class="card"><h3>Deux équipes</h3><p>Le nom des joueurs de chaque équipe, leur score et l’écart entre les deux (DIFF) restent affichés.</p></article><article class="card"><h3>Il annonce à voix haute</h3><p>Le donneur, le preneur, l’atout et le score sont annoncés vocalement : plus besoin de lever les yeux de ses cartes.</p></article><article class="card"><h3>Donneur et preneur</h3><p>Le donneur du tour s’affiche en grand, et le preneur se choisit dans une liste.</p></article><article class="card"><h3>Belote et Capot</h3><p>On attribue la belote ou le capot à l’équipe 1 ou à l’équipe 2 en un clic.</p></article><article class="card"><h3>Historique</h3><p>Un onglet Historique pour revoir les tours déjà joués, et le tour en cours (par exemple 1/12).</p></article><article class="card"><h3>Corrections simples</h3><p>Valider le tour, Effacer, Annuler, ou lancer une nouvelle partie.</p></article></div>
+      <p style="margin-top:2.5rem"><a class="btn" href="#contact">Me renseigner sur ce logiciel</a> <a class="btn alt" href="#belote-3-joueurs">Voir aussi la Belote 3 joueurs ›</a></p>
+    </div>
+  </section>
+</div>
+<div class="view" id="v-concours-belote" hidden>
+  <section>
+    <div class="wrap">
+      <a class="back" href="#logiciels">‹ Tous les logiciels</a>
+      <div class="titlerow"><img class="ico" src="images/concours-belote-vignette.jpg" alt=""><h1 class="ptitle"><span class="r">Concours</span> <span class="g">de belote</span></h1></div>
+      <p class="lead">Le logiciel qui organise vos concours de belote par équipes de deux : saisie ou import des équipes, tours aux tables, scores et classement à imprimer.</p>
+
+      <div class="step">
+        <div class="txt"><h3>1. Équipes</h3>
+        <p>Choisissez le nombre de parties, puis saisissez les joueurs : deux par équipe. Vous pouvez aussi importer un fichier Excel (.xlsx, .xls) ou CSV, ou coller une liste puis cliquer sur « Importer ».</p>
+        <p>Le bouton « Lancer le concours » démarre le premier tour.</p></div>
+        <img loading="lazy" class="shot" src="images/concours-belote-equipes.jpg" alt="Écran Équipes : nombre de parties, import de fichier Excel et liste des joueurs">
+      </div>
+
+      <div class="step flip">
+        <div class="txt"><h3>2. Les tours</h3>
+        <p>Chaque tour affiche les tables et les deux équipes qui s’affrontent. Il suffit de saisir le score de chaque équipe, puis de cliquer sur « Enregistrer le tour ».</p></div>
+        <img loading="lazy" class="shot" src="images/concours-belote-tour.jpg" alt="Écran Tour 1 : quatre tables avec deux équipes chacune et leurs scores à saisir">
+      </div>
+
+      <div class="step">
+        <div class="txt"><h3>3. Classement</h3>
+        <p>Le classement présente le rang, l’équipe, le nombre de victoires et les points. Le bouton « Imprimer le classement » en prépare une version imprimable.</p>
+        <p>Un bouton « Reset » remet tout à zéro pour le concours suivant.</p></div>
+        <img loading="lazy" class="shot" src="images/concours-belote-classement.jpg" alt="Écran Classement : rang, équipe, victoires et points">
+      </div>
+
+      <p style="margin-top:3rem"><a class="btn" href="#contact">Me renseigner sur le Concours de belote</a></p>
+    </div>
+  </section>
+</div>
+<div class="view" id="v-multi-tirage" hidden>
+  <section>
+    <div class="wrap">
+      <a class="back" href="#logiciels">‹ Tous les logiciels</a>
+      <div class="titlerow"><img class="ico" src="images/multi-tirage-vignette.jpg" alt=""><h1 class="ptitle"><span class="r">Multi</span> <span class="g">Tirage</span></h1></div>
+      <p class="lead">Le tirage aléatoire de numéros, de 10 à 200 numéros. Parfait pour vos bingos et vos lotos : une grande sphère, des boules colorées et des résultats lisibles de toute la salle.</p>
+
+      <div class="step">
+        <div class="txt"><h3>Réglez votre tirage</h3>
+        <p>Indiquez le nombre de boules et la durée du compte à rebours, puis lancez le tirage d’un clic ou avec la barre Espace.</p>
+        <p>Vous pouvez aussi ajouter votre photo au fond de la sphère : « Choisir une photo », puis un curseur règle l’opacité.</p></div>
+        <img loading="lazy" class="shot" src="images/multi-tirage-boules.jpg" alt="Multi Tirage : réglages à gauche et sphère remplie de boules numérotées à droite">
+      </div>
+
+      <div class="step flip">
+        <div class="txt"><h3>Suivez les résultats</h3>
+        <p>Chaque boule tirée vient s’afficher dans le bandeau « Résultats du tirage », et le message d’état annonce la dernière boule sortie.</p></div>
+        <img loading="lazy" class="shot" src="images/multi-tirage-resultats.jpg" alt="Multi Tirage : bandeau des résultats avec les boules déjà tirées">
+      </div>
+
+      <h2 style="margin-top:3.5rem">Ce qu’il fait</h2>
+      <div class="grid" style="margin-top:1.5rem"><article class="card"><h3>De 10 à 200 numéros</h3><p>Choisissez le nombre de boules selon votre bingo ou votre loto.</p></article><article class="card"><h3>Compte à rebours</h3><p>Réglez en secondes le compte à rebours avant la sortie de la boule.</p></article><article class="card"><h3>Un clic ou la barre Espace</h3><p>Lancez chaque tirage avec le bouton ou en appuyant sur la touche Espace.</p></article><article class="card"><h3>Résultats toujours visibles</h3><p>Les numéros tirés s’affichent un à un dans le bandeau en haut de l’écran.</p></article><article class="card"><h3>Votre photo dans la sphère</h3><p>Changez le fond de la sphère en deux clics avec votre propre photo, et réglez son opacité.</p></article><article class="card"><h3>Plein écran</h3><p>Un bouton Plein écran pour afficher le tirage en grand, et des boutons pour tout remettre à zéro.</p></article></div>
+      <p style="margin-top:2.5rem"><a class="btn" href="#contact">Me renseigner sur Multi Tirage</a></p>
+    </div>
+  </section>
+</div>
+<div class="view" id="v-olympiades-seniors" hidden>
+  <section>
+    <div class="wrap">
+      <a class="back" href="#logiciels">‹ Tous les logiciels</a>
+      <p class="kicker">Pour les seniors</p>
+      <div class="titlerow"><img class="ico" src="images/olympiades-seniors-vignette.jpg" alt=""><h1 class="ptitle"><span class="r">Olympiades</span> <span class="g">des seniors</span></h1></div>
+      <p class="lead">Le grand défi des résidents ! Quizz, rébus, p’tit bac, énigmes… Le logiciel garde les points de chaque épreuve et tient le classement à jour, pour animer vos olympiades en résidence.</p>
+
+      <div class="step">
+        <div class="txt"><h3>Les résidents et le classement</h3>
+        <p>À gauche, la liste des résidents avec leur photo et leur total de points. À droite, le classement général, que l’on peut exporter en PDF.</p>
+        <p>On ajoute un résident, on le retrouve avec la recherche, et un bouton « Points » ouvre sa fiche.</p></div>
+        <img loading="lazy" class="shot" src="images/olympiades-seniors-residents.jpg" alt="Olympiades des seniors : liste des résidents avec photos et points, classement à droite">
+      </div>
+
+      <div class="step flip">
+        <div class="txt"><h3>Les points, épreuve par épreuve</h3>
+        <p>La fiche d’un résident affiche sa photo et une ligne par épreuve : petit bac, rébus, quizz musical, quizz télévision, et les épreuves suivantes. Il suffit de saisir les points obtenus.</p></div>
+        <img loading="lazy" class="shot" src="images/olympiades-seniors-epreuves.jpg" alt="Fiche d’un résident avec sa photo et ses points pour chaque épreuve">
+      </div>
+
+      <h2 style="margin-top:3.5rem">Ce qu’il fait</h2>
+      <div class="grid" style="margin-top:1.5rem"><article class="card"><h3>Un classement clair</h3><p>Chaque résident apparaît avec son rang, sa photo et ses points. Un bouton exporte le classement en PDF.</p></article><article class="card"><h3>Des photos pour tous</h3><p>Chaque résident a sa photo, modifiable en un clic avec « Changer photo ».</p></article><article class="card"><h3>Des épreuves variées</h3><p>Petit bac, rébus, quizz musical, quizz télévision et autant d’épreuves que vous le souhaitez.</p></article><article class="card"><h3>Import et export</h3><p>Importez votre liste de résidents et exportez-la quand vous en avez besoin.</p></article><article class="card"><h3>Recherche rapide</h3><p>Un champ de recherche pour retrouver un résident en quelques lettres.</p></article><article class="card"><h3>Remise à zéro</h3><p>Remettez les scores à zéro (RAZ Scores) ou tout effacer pour préparer la prochaine édition.</p></article></div>
+      <p style="margin-top:2.5rem"><a class="btn" href="#contact">Me renseigner sur les Olympiades des seniors</a></p>
+    </div>
+  </section>
+</div>
+<div class="view" id="v-agenda-connecte-partage" hidden>
+  <section>
+    <div class="wrap">
+      <a class="back" href="#logiciels">‹ Tous les logiciels</a>
+      <div class="titlerow"><img class="ico" src="images/agenda-connecte-partage-vignette.jpg" alt=""><h1 class="ptitle"><span class="r">Agenda</span> <span class="g">Connecté Partagé</span></h1></div>
+      <p class="lead">Un agenda pour garder tout le monde au même rythme. Chaque propriétaire possède sa version unique du logiciel, puis la partage avec qui il veut : chacun y ajoute ses rendez-vous à sa guise.</p>
+      <p><span class="pill">✔ Pas besoin de compte</span></p>
+      <img loading="lazy" class="shot" src="images/agenda-connecte-partage.jpg" alt="Agenda Connecté Partagé : calendrier du mois de décembre 2026 avec des rendez-vous">
+      <h2 style="margin-top:3rem">Ce qu’il fait</h2>
+      <div class="grid" style="margin-top:1.5rem"><article class="card"><h3>Une version à vous, sans compte</h3><p>Chaque propriétaire possède sa propre version, unique, du logiciel. Pas besoin de compte.</p></article><article class="card"><h3>Partagé avec qui vous voulez</h3><p>Vous partagez votre agenda avec les personnes de votre choix.</p></article><article class="card"><h3>Chacun ajoute ses rendez-vous</h3><p>Chaque personne qui a accès à l’agenda y ajoute ses rendez-vous, à sa guise.</p></article><article class="card"><h3>Le mois d’un coup d’œil</h3><p>Chaque rendez-vous s’affiche dans la case de son jour, avec l’heure et le titre.</p></article><article class="card"><h3>Simple à parcourir</h3><p>Les boutons Précédent, Suivant et Aujourd’hui font naviguer entre les mois. Le jour en cours et les jours fériés comme Noël sont mis en évidence.</p></article><article class="card"><h3>Sur papier aussi</h3><p>Un bouton Imprimer pour avoir le mois sous les yeux, sans écran.</p></article></div>
+      <p style="margin-top:2.5rem"><a class="btn" href="#contact">Me renseigner sur l’Agenda Connecté Partagé</a></p>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Gasnier-Tech – Micro-entreprise</span>
+    <span>gasnier-tech@proton.me · 06 62 25 40 89</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var views=['accueil','logiciels','sur-mesure','contact','mixeur-mp3','arena-tarot','belote-3-joueurs','belote-4-joueurs','concours-belote','multi-tirage','olympiades-seniors','agenda-connecte-partage'];
+  function route(){
+    var h=decodeURIComponent(location.hash.slice(1))||'accueil';
+    var v=views.indexOf(h)>-1?h:'accueil';
+    document.querySelectorAll('.view').forEach(function(e){e.hidden=e.id!=='v-'+v;});
+    var t=v==='accueil'&&h!=='accueil'?document.getElementById(h):null;
+    if(t){t.scrollIntoView();}else{window.scrollTo(0,0);}
+  }
+  var cur=['sur-mesure','contact','accueil'];
+  function mark(){var h=location.hash.slice(1)||'accueil';var k=cur.indexOf(h)>-1?h:(views.indexOf(h)>-1?'logiciels':'accueil');document.querySelectorAll('nav a').forEach(function(a){var on=a.getAttribute('href')==='#'+k;a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','page');}else{a.removeAttribute('aria-current');}});}
+  window.addEventListener('hashchange',function(){route();mark();});mark();route();
+})();
+</script>
+<script>
+if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
+</script>
+</body>
+</html>

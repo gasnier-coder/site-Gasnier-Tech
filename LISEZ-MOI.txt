@@ -1,0 +1,20 @@
+DOSSIER "mon-nouveau-site" - MODE D'EMPLOI
+
+Contenu :
+  index.html      la page du site (le nom doit rester index.html)
+  manifest.json   la fiche d'identite de l'application (nom, couleurs, icones)
+  sw.js           le service worker (usage hors connexion)
+  images/         le logo et les visuels
+  icons/          les icones de l'application (192, 512, maskable)
+
+Mise en ligne avec GitHub Pages :
+  1. Sur github.com, creez un depot public (sans espaces dans le nom), ex. "gasnier-tech".
+  2. Deposez TOUT le contenu du dossier : index.html, manifest.json, sw.js, images, icons.
+  3. Settings > Pages > Branch "main" et "/ (root)" > Save.
+  4. Le site est ensuite sur https://VOTRE-NOM-UTILISATEUR.github.io/gasnier-tech/
+
+A savoir :
+  - Le service worker ne marche qu'en https (GitHub Pages) ou sur localhost, pas en double-cliquant sur index.html.
+  - Apres chaque modification, changez le numero VERSION en haut de sw.js (gasnier-tech-v2, v3...)
+    pour que les visiteurs recoivent la nouvelle version.
+  - Sur telephone, le navigateur propose "Installer l'application" ou "Ajouter a l'ecran d'accueil".
